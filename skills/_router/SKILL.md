@@ -3,7 +3,7 @@ name: ios-skills-router
 description: >
   Always use when working on any iOS, macOS, Swift, SwiftUI, Xcode, or Apple platform project.
   Routes to the correct specialized skills based on development phase and task context.
-  This collection contains 210 skills from 28 authors covering the full iOS lifecycle.
+  This collection contains 210 skills from 30 authors covering the full iOS lifecycle.
 ---
 
 # iOS Skills Router
@@ -51,10 +51,12 @@ file patterns, but you must proactively load skills for domain-specific work.
 ### 2. Design — "How should it look and feel?"
 | Skill | What it does |
 |-------|-------------|
+| `jordancoin--ios-design-stack` | **Start here.** Six steps (think, rules, patterns, tokens, build, grade), one best skill per step |
 | `jordancoin--design-philosophy` | Taste-building, Dieter Rams principles |
 | `jordancoin--pencil-ios-design` | iOS Pencil MCP design workflow with HIG patterns |
 | `dadederk--ios-accessibility` | VoiceOver, Dynamic Type, assistive tech |
 | `pasqualevittoriosi--swift-accessibility` | WCAG 2.2, App Store Nutrition Labels |
+| `ceorkm--mobile-app-ui-design` | Mobile UI/UX process, industry conventions |
 
 ### 3. Develop — "Build it"
 **Core (auto-injected on .swift files):**

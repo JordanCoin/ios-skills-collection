@@ -273,6 +273,7 @@
       "url": "https://github.com/JordanCoin/ios-design-stack",
       "license": "MIT",
       "skills": {
+        "jordancoin--ios-design-stack": ".",
         "jordancoin--design-philosophy": "skills/design-philosophy",
         "jordancoin--ios-design-tokens": "skills/ios-design-tokens",
         "jordancoin--pencil-ios-design": "skills/pencil-ios-design"
@@ -335,6 +336,16 @@
         "kimsungwhee--apple-docs-mcp": "."
       },
       "note": "SKILL.md authored by JordanCoin from upstream README (MCP server, not a skill repo)"
+    },
+    {
+      "repo": "ceorkm/mobile-app-ui-design",
+      "author": "ceorkm",
+      "url": "https://github.com/ceorkm/mobile-app-ui-design",
+      "license": "MIT",
+      "skills": {
+        "ceorkm--mobile-app-ui-design": "."
+      },
+      "note": "MIT stated in the upstream README; the repo has no LICENSE file"
     }
   ]
 }

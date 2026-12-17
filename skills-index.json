@@ -296,6 +296,7 @@
     "design": {
       "description": "UI/UX design, prototyping, accessibility, design systems",
       "primary": [
+        "jordancoin--ios-design-stack",
         "jordancoin--design-philosophy",
         "jordancoin--pencil-ios-design",
         "dadederk--ios-accessibility",
@@ -304,6 +305,7 @@
       "secondary": [
         "pasqualevittoriosi--swift-accessibility",
         "dpearson2699--ios-accessibility",
+        "ceorkm--mobile-app-ui-design",
         "eronred--app-icon-optimization",
         "eronred--screenshot-optimization",
         "eronred--onboarding-optimization"
