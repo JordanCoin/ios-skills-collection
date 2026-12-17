@@ -1,6 +1,6 @@
 # iOS Skills Collection
 
-200+ iOS/Swift/Xcode agent skills from 28 authors with phase-aware routing.
+200+ iOS/Swift/Xcode agent skills from 30 authors with phase-aware routing.
 
 ## Structure
 

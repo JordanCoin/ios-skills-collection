@@ -1,202 +1,107 @@
 ---
 name: ios-design-stack
 description: >
-  Invocable iOS design pipeline. When called with a design prompt, runs an autonomous
-  loop: designs iOS screens in Pencil MCP following Apple HIG, reviews for taste using
-  Design Philosophy, validates with XcodeBuildMCP, and iterates until done.
-  Use as: /ios-design-stack "Design a [screen] for [app] with [requirements]"
+  Front door for designing an iOS screen or polishing one that exists. Runs six steps
+  (think, rules, patterns, tokens, build, grade) and loads the one best skill for each,
+  instead of repeating them. Use for "design a [screen]", "make this view look native",
+  "is this HIG-correct", or before shipping any user-facing SwiftUI change.
 user-invocable: true
 argument-hint: "Design a [screen] for [app]"
 ---
 
 # /ios-design-stack
 
-Autonomous iOS design pipeline. Give it a prompt, it designs, reviews, builds, and
-iterates until the result passes both taste and build checks.
+This skill holds the order, not the content. Each step names the skill that does it
+best. Load that skill when you reach the step, not before. In the ios-skills-collection
+plugin every name below is `skills/<name>/SKILL.md`; in this repo the three
+`jordancoin--` skills live under `skills/` without the prefix.
 
-## When Invoked
+Treat the brief as the design brief. If a screen already exists, step 6 comes first:
+grade what is there, then redesign only what fails.
 
-Parse the user's prompt as the **design brief**. Then run this pipeline as a loop
-until the design passes all checks.
+## 1. Think: one feeling, one focal point
 
-## Pipeline
+Load `jordancoin--design-philosophy`. Write down, before any layout:
+- the one word this screen should feel like
+- the one thing the eye lands on first
+- the one primary action, placed in the bottom third (thumb zone)
+- what you will leave out
 
-```
-┌─────────────────────────────────────────────────┐
-│  1. SETUP     Load tokens + guidelines          │
-│  2. DESIGN    Create screen in Pencil MCP       │
-│  3. REVIEW    Taste-check with Design Philosophy│
-│  4. BUILD     Export SwiftUI, build, screenshot  │
-│  5. VERIFY    Compare screenshot to design       │
-│  6. ITERATE   Fix issues, loop to step 2         │
-│  7. DONE      All checks pass                    │
-└─────────────────────────────────────────────────┘
-```
+For product-type conventions (finance, fitness, social), read the
+`references/industry-conventions.md` in `ceorkm--mobile-app-ui-design`.
 
-## Step 1: Setup
+## 2. Rules: what Apple actually says
 
-Load the iOS design skills in this repo:
+Ground every component choice in the HIG, not memory.
+- `apple-hig` if it is installed (a local crawl of every HIG page), otherwise
+  `kimsungwhee--apple-docs-mcp` to search Apple's docs.
+- Xcode 27's own skills, `swiftui-whats-new-27` and `swiftui-specialist`: install them
+  with `/plugin marketplace add artemnovichkov/xcode-skills`. They are Apple's text, so
+  this collection links them and does not copy them.
 
-```
-Read: skills/ios-design-tokens/SKILL.md     ← iOS HIG tokens (colors, type, spacing)
-Read: skills/pencil-ios-design/SKILL.md     ← Pencil MCP iOS workflow
-Read: skills/design-philosophy/SKILL.md     ← taste principles
-```
+Name the HIG page behind each choice (sheet vs. full-screen cover, list style, toolbar
+placement). "It looks right" is not a reason.
 
-Then initialize:
+## 3. Patterns: the native way to build it
 
-1. Call `get_editor_state` to check Pencil MCP is available
-2. Call `open_document("new")` or open existing .pen file
-3. Call `set_variables` with iOS design tokens from `ios-design-tokens` skill
-4. Call `get_guidelines(topic="mobile-app")` for Apple HIG rules
+| Need | Skill |
+|---|---|
+| Screen archetypes (settings, detail, onboarding, empty state) | `dimillian--swiftui-ui-patterns` |
+| Layout, stacks, grids, lists | `dpearson2699--swiftui-layout-components` |
+| Navigation, sheets, tabs | `dpearson2699--swiftui-navigation` |
+| iOS 26+ Liquid Glass | `dpearson2699--swiftui-liquid-glass` |
+| Motion | `dpearson2699--swiftui-animation` |
+| Visual principles in SwiftUI terms | `arjitj2--swiftui-design-principles` |
+| A ready component (chart, shimmer, auth, camera) | ShipSwift's `add-component`, if installed (`npx skills add signerlabs/shipswift-skills`; it needs its MCP server or a clone of the ShipSwift repo) |
+| Button labels, empty-state copy, errors | `andrewgleave--writing-for-interfaces` |
 
-If the user specified an aesthetic (e.g., "dark, minimal, premium"):
-5. Call `get_style_guide_tags` then `get_style_guide(tags=[...])` to get style direction
+Prefer the system control. Borrow a ShipSwift component only when no system control
+covers it.
 
-## Step 2: Design
+## 4. Tokens and icons
 
-Using the `pencil-ios-design` skill as your guide:
+Load `jordancoin--ios-design-tokens`: SF Pro type styles (never fixed point sizes),
+semantic colors, 8pt spacing, continuous corners, 44pt touch targets, safe areas.
+If the app has its own token file, it wins; use the app's tokens, not new ones.
+Icons are SF Symbols (`sf-symbols` skill if installed, to search and verify names).
 
-1. Call `find_empty_space_on_canvas(width=393, height=852)` for iPhone 15 Pro frame size
-2. Call `batch_design` to create the screen layout. Max 25 operations per call.
+Optional canvas: to sketch in Pencil before code, follow `jordancoin--pencil-ios-design`.
+Skip it when the screen is a variation of an existing one; design in SwiftUI previews.
 
-**Mandatory iOS rules:**
-- 59pt top safe area (Dynamic Island)
-- 34pt bottom safe area (home indicator)
-- 16-20pt horizontal margins
-- All touch targets ≥ 44x44pt
-- 8pt spacing grid
-- SF Pro typography only, using iOS type scale
-- iOS semantic colors only (not hardcoded hex)
-- Continuous corners (squircle)
+## 5. Build
 
-Refer to the common screen patterns in `pencil-ios-design` for Login, Settings,
-Detail, and other standard layouts.
+- `twostraws--swiftui-pro` for the SwiftUI itself.
+- Give each screen previews for light, dark, and the largest accessibility text size.
+- Build and run with `getsentry--xcodebuildmcp`; capture previews with
+  `iron-ham--xcode-preview-capture`.
 
-## Step 3: Review (Design Philosophy)
+## 6. Grade
 
-Before building, taste-check the design. Ask these questions:
+Run each check on screenshots or captured previews, never on the code alone:
 
-1. **What's the one feeling this creates?** Write it in one word.
-2. **What would you remove?** Cut at least one element.
-3. **Does every element earn its place?** If removing it changes nothing, remove it.
-4. **Would Apple ship this?** Be honest.
+1. **HIG**: `hig-audit` if installed (simulator walk: light, dark, largest text, VoiceOver
+   labels); otherwise compare each screenshot against the step 2 pages.
+2. **Accessibility**: `rgmez--swiftui-accessibility-auditor` on the view code, then
+   `dadederk--ios-accessibility` for VoiceOver order, Dynamic Type and contrast.
+   Xcode 27's `accessibility-dynamic-type-specialist` and
+   `accessibility-sufficient-contrast-specialist` go deeper when installed.
+3. **Motion**: `edwardsanchez--motioneyes-visual-analysis` if the screen animates.
+4. **Taste**: back to step 1. Does the one focal point win the squint test? What can
+   still go? Would Apple ship it?
 
-From the Design Philosophy skill:
-- Typography creates hierarchy, not color or weight
-- Whitespace = premium. Cramped = cheap.
-- One focal point per screen
-- One accent color maximum
-- Less, but better. (Dieter Rams #10)
+Any failure sends you back to the step that owns it: a wrong control to 2, cramped
+spacing to 4, a confused hierarchy to 1.
 
-**If the design fails taste review**, go back to Step 2 and simplify.
-Do NOT proceed to build until taste passes.
-
-## Step 4: Build
-
-Export the design and validate it compiles:
-
-1. Export the Pencil design nodes to SwiftUI code
-2. Create/update the Swift file in the project
-3. Build with XcodeBuildMCP: `xcodebuild build`
-4. Run in simulator: `xcrun simctl boot` + install + launch
-5. Capture screenshot: `xcodebuildmcp screenshot`
-
-If XcodeBuildMCP is not available, skip to Step 5 with the Pencil screenshot only.
-
-## Step 5: Verify
-
-Compare the build screenshot (or Pencil screenshot) against the design:
+## Done
 
 ```
-Call: get_screenshot(nodeId="frame-id")
-Call: snapshot_layout(nodeId="frame-id", problemsOnly=true)
-Call: search_all_unique_properties(nodeId="frame-id", properties=["fillColor", "fontFamily", "fontSize"])
+SCREEN: [name]   FEELING: [one word]   FOCAL POINT: [element]
+HIG pages: [list]
+Checks: HIG ✓  Accessibility ✓  Motion ✓/n.a.  Taste ✓
+Previews: light, dark, AX5 (paths)
+Files: [.swift paths]
 ```
 
-**Verification checklist:**
-- [ ] Spacing follows 8pt grid
-- [ ] All touch targets ≥ 44pt
-- [ ] Typography hierarchy is clear (squint test passes)
-- [ ] One focal point dominates the screen
-- [ ] Only SF Pro font family used
-- [ ] Only iOS type scale sizes (11, 12, 13, 15, 16, 17, 20, 22, 28, 34)
-- [ ] Only semantic colors (no random hex)
-- [ ] Continuous corners, not circular
-- [ ] Safe areas respected (top 59pt, bottom 34pt)
-- [ ] No layout issues (snapshot_layout reports clean)
-- [ ] Code compiles without warnings (if built)
-- [ ] Screenshot matches design intent
-
-## Step 6: Iterate
-
-If any checks fail:
-
-1. Identify the specific issue
-2. Fix it in the Pencil design (batch_design update operations)
-3. Re-verify (back to Step 5)
-4. If it's a taste issue, revisit Step 3
-5. If it's a build issue, revisit Step 4
-
-Continue iterating until ALL checks pass.
-
-## Step 7: Done
-
-When all checks pass, report:
-
-```
-DESIGN COMPLETE
-
-Screen: [name]
-Feeling: [one word]
-Checks passed:
-  ✓ Typography: SF Pro, iOS type scale
-  ✓ Spacing: 8pt grid
-  ✓ Colors: iOS semantic tokens
-  ✓ Touch targets: ≥ 44pt
-  ✓ Safe areas: respected
-  ✓ Taste: [one sentence on why it passes]
-  ✓ Build: compiles, zero warnings
-  ✓ Screenshot: matches design intent
-
-Files:
-  - [.pen file path]
-  - [.swift file path]
-```
-
-## Using with Ralph Loop
-
-For fully autonomous iteration, wrap this skill in a Ralph Loop:
-
-```
-/ralph-loop "Run /ios-design-stack with this brief:
-
-[USER'S DESIGN BRIEF HERE]
-
-Success criteria:
-- Design passes all verification checks
-- Code compiles without warnings
-- Screenshot matches design intent
-- Taste check passes (would Apple ship this?)
-
-Output <promise>DESIGN_COMPLETE</promise> when all checks pass." --max-iterations 15
-```
-
-The Ralph Loop will keep re-running the pipeline until it converges on a design
-that passes every check. Typical: 3-5 iterations for a simple screen.
-
-## External Dependencies
-
-| Tool | Source | Required? |
-|------|--------|-----------|
-| Pencil MCP | pencil.dev | **Yes** — the design canvas |
-| XcodeBuildMCP | [getsentry/XcodeBuildMCP](https://github.com/getsentry/XcodeBuildMCP) | Optional — for build validation |
-| Ralph Loop | [anthropics/claude-code](https://github.com/anthropics/claude-code) | Optional — for autonomous iteration |
-
-## Skills in This Repo
-
-| Skill | What it does |
-|-------|-------------|
-| `skills/design-philosophy/` | Taste principles — Dieter Rams, "less but better" |
-| `skills/ios-design-tokens/` | iOS HIG tokens — typography, colors, spacing, radii |
-| `skills/pencil-ios-design/` | iOS Pencil MCP workflow — how to design iOS screens |
+For unattended iteration, wrap it: `/ralph-loop "Run /ios-design-stack: [brief].
+Output <promise>DESIGN_COMPLETE</promise> when every step 6 check passes."
+--max-iterations 10`.

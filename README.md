@@ -8,7 +8,7 @@
 [![Skills](https://img.shields.io/badge/Skills-200%2B-blue.svg)](skills/)
 [![Authors](https://img.shields.io/badge/Authors-28-purple.svg)](sources.json)
 
-The largest collection of iOS/Swift/Xcode AI agent skills. 200+ SKILL.md files from 28 authors
+The largest collection of iOS/Swift/Xcode AI agent skills. 200+ SKILL.md files from 30 authors
 including [Paul Hudson (twostraws)](https://github.com/twostraws), [Antoine van der Lee (AvdLee)](https://github.com/AvdLee),
 [Thomas Ricouard (Dimillian)](https://github.com/Dimillian), and [dpearson2699](https://github.com/dpearson2699).
 
@@ -183,13 +183,14 @@ All skills are vendored with attribution. Each directory is prefixed with the so
 | **daetojemax** | [daetojemax/figma-to-swiftui-skill](https://github.com/daetojemax/figma-to-swiftui-skill) | 1 | Figma design to SwiftUI code |
 | **arimunandar** | [arimunandar/claude-code-ios-plugin](https://github.com/arimunandar/claude-code-ios-plugin) | 11 | UIKit, VIP architecture, security, code review |
 | **andrewgleave** | [andrewgleave/skills](https://github.com/andrewgleave/skills) | 3 | Code cleanse, critical reasoning, writing for interfaces |
+| **ceorkm** | [ceorkm/mobile-app-ui-design](https://github.com/ceorkm/mobile-app-ui-design) | 1 | Mobile UI/UX design process, industry conventions |
 
 ### Original Skills
 
 | Author | Repo | Skills | Description |
 |--------|------|--------|-------------|
 | **JordanCoin** | [JordanCoin/swift-agent-skills](https://github.com/JordanCoin/swift-agent-skills) | 12 | Swift/SwiftUI/Xcode tooling, Core Data, style guide |
-| **JordanCoin** | [JordanCoin/ios-design-stack](https://github.com/JordanCoin/ios-design-stack) | 3 | Design philosophy, Pencil MCP, Ralph Loop |
+| **JordanCoin** | [JordanCoin/ios-design-stack](https://github.com/JordanCoin/ios-design-stack) | 4 | Six-step iOS design pipeline, design philosophy, tokens, Pencil MCP |
 
 Source mapping in `sources.json`. Most upstream repos are MIT licensed.
 **Exception:** [dpearson2699/swift-ios-skills](https://github.com/dpearson2699/swift-ios-skills) (76 skills) is licensed under
